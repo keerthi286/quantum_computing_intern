@@ -1,0 +1,386 @@
+
+
+# DAY 7 – QUANTUM GATES AND CIRCUITS
+
+
+//1. Apply X followed by H to |0>.
+//Observe the final state and probabilities.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+x q[0];       // X gate flips |0> to |1>
+h q[0];       // H gate creates superposition from |1>
+
+c[0] = measure q[0];  // Measure the final state
+
+
+
+
+//2. Apply H, Z and X gates in sequence.
+//Compare the final state with applying X, Z and H in sequence.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+h q[0];       // Create superposition
+z q[0];       // Change the phase of the |1> component
+x q[0];       // Flip the qubit state
+
+c[0] = measure q[0];
+
+
+
+
+
+//3. Apply S gate twice to |+>.
+//Observe whether the final state changes compared to the initial state.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+h q[0];       // Prepare |+> state
+s q[0];       // Add a 90-degree phase to |1>
+s q[0];       // Apply another 90-degree phase
+
+c[0] = measure q[0];
+
+
+
+
+//4. Apply T gate four times to |+>.
+//Observe the accumulated phase change and final probabilities.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+h q[0];       // Create equal superposition
+t q[0];       // Add a 45-degree phase
+t q[0];       // Total phase becomes 90 degrees
+t q[0];       // Total phase becomes 135 degrees
+t q[0];       // Total phase becomes 180 degrees
+
+c[0] = measure q[0];
+
+
+
+//5. Apply H, S and H gates in sequence.
+//Observe the final measurement probabilities and phase.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+h q[0];       // Create superposition
+s q[0];       // Change the relative phase
+h q[0];       // Convert the phase difference into a probability difference
+
+c[0] = measure q[0];
+
+
+
+
+//6. Apply RX(pi) followed by RY(pi/2).
+//Observe the final state and measurement probabilities.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+rx(pi) q[0];       // Rotate the qubit by 180 degrees around X-axis
+ry(pi/2) q[0];     // Rotate it by 90 degrees around Y-axis
+
+c[0] = measure q[0];
+
+
+
+
+//7. Apply RY(pi/2) followed by RX(pi/2).
+//Compare the result with applying RX first and RY second.
+//Do both circuits produce the same final state?
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+ry(pi/2) q[0];     // First rotate around Y-axis
+rx(pi/2) q[0];     // Then rotate around X-axis
+
+c[0] = measure q[0];
+
+
+
+
+//8. Apply RZ(pi) to a qubit prepared in |+>.
+//Observe how the phase changes without directly changing the probabilities.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+h q[0];             // Prepare equal superposition
+rz(pi) q[0];        // Rotate around Z-axis and change relative phase
+
+c[0] = measure q[0];
+
+
+
+
+//9. Prepare |+> and apply S-dagger.
+//Apply H at the end and observe the measurement result.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+h q[0];             // Create equal superposition
+sdg q[0];           // Apply the inverse S gate (-90-degree phase)
+h q[0];             // Convert phase difference into measurement probabilities
+
+c[0] = measure q[0];
+
+
+
+
+//10. Prepare |+> and apply T-dagger.
+//Observe how the final probabilities differ from applying T.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[1] q;
+bit[1] c;
+
+h q[0];             // Create equal superposition
+tdg q[0];           // Apply inverse T gate (-45-degree phase)
+h q[0];             // Observe the phase effect through probabilities
+
+c[0] = measure q[0];
+
+
+
+
+//11. Prepare two qubits in superposition and apply CNOT.
+//Apply Z to the control qubit and observe the final state.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+h q[0];             // Put first qubit into superposition
+h q[1];             // Put second qubit into superposition
+
+cx q[0], q[1];      // Flip target when control is 1
+z q[0];             // Change the phase of the control qubit's |1> component
+
+c = measure q;
+
+
+
+
+//12. Prepare two qubits in |+0> and apply CNOT.
+//Observe the resulting entangled state and probabilities.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+h q[0];             // First qubit enters superposition
+                    // Second qubit remains in |0>
+
+cx q[0], q[1];      // Entangle both qubits using CNOT
+
+c = measure q;
+
+
+
+
+//13. Prepare both qubits in |1> and apply CNOT.
+//Observe how the target qubit changes when the control is 1.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+x q[0];             // Set control qubit to |1>
+x q[1];             // Set target qubit to |1>
+
+cx q[0], q[1];      // Control is 1, so target flips from 1 to 0
+
+c = measure q;
+
+
+
+
+//14. Apply CZ to two qubits prepared in equal superposition.
+//Observe how the phase of |11> changes.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+h q[0];             // Create superposition in first qubit
+h q[1];             // Create superposition in second qubit
+
+cz q[0], q[1];      // Change the phase of the |11> component
+
+c = measure q;
+
+
+
+
+//15. Apply CNOT followed by CZ to a two-qubit superposition.
+//Observe the combined effect of both controlled gates.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+h q[0];             // Prepare first qubit in superposition
+h q[1];             // Prepare second qubit in superposition
+
+cx q[0], q[1];      // Flip target based on control
+cz q[0], q[1];      // Add a phase flip to the |11> component
+
+c = measure q;
+
+
+
+
+//16. Create a three-qubit circuit using H and CNOT.
+//Apply Z to the middle qubit and observe the phase change.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[3] q;
+bit[3] c;
+
+h q[0];             // Prepare first qubit in superposition
+cx q[0], q[1];      // Entangle first and second qubits
+cx q[1], q[2];      // Entangle second and third qubits
+
+z q[1];             // Change the phase using Z gate
+
+c = measure q;
+
+
+
+
+
+//17. Apply controlled-X operations in a chain.
+//Prepare the first qubit as |1> and observe the final states of all three qubits.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[3] q;
+bit[3] c;
+
+x q[0];             // Set first qubit to |1>
+
+cx q[0], q[1];      // First qubit controls the second
+cx q[1], q[2];      // Second qubit controls the third
+
+c = measure q;
+
+
+
+
+//18. Create a two-qubit superposition and apply SWAP.
+//Observe whether the measurement probabilities change.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+h q[0];             // Create equal superposition in first qubit
+ry(pi/3) q[1];      // Rotate second qubit by 60 degrees
+
+swap q[0], q[1];    // Exchange the states of both qubits
+
+c = measure q;
+
+
+
+
+//19. Apply a sequence of H, T and CNOT gates.
+//Observe the final statevector and measurement probabilities.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+h q[0];             // Create superposition in first qubit
+t q[0];             // Add phase to the |1> component
+h q[1];             // Create superposition in second qubit
+
+cx q[0], q[1];      // Apply controlled operation between qubits
+
+c = measure q;
+
+
+
+
+//20. Create a two-qubit circuit using H, S, CNOT and Z.
+//Apply the inverse operations in reverse order.
+//Check whether the original |00> state is restored.
+
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+h q[0];             // Create superposition in first qubit
+s q[0];             // Apply phase change
+cx q[0], q[1];      // Entangle both qubits
+z q[1];             // Apply Z gate to second qubit
+
+// Reverse the operations in reverse order
+
+z q[1];             // Z gate is its own inverse
+cx q[0], q[1];      // CNOT is its own inverse
+sdg q[0];           // Reverse the S gate using S-dagger
+h q[0];             // H gate is its own inverse
+
+c = measure q;
+
+
+// END OF DAY 7 PRACTICE
